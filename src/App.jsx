@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import IntroAnimation from './components/IntroAnimation';
 import Header from './components/Header';
-import HeroSearch from './components/HeroSearch';
+import LandingPage from './components/LandingPage';
 import RecipeResult from './components/RecipeResult';
 import GroceryList from './components/GroceryList';
 import RecipeSuggestions from './components/RecipeSuggestions';
@@ -64,7 +64,6 @@ function App() {
   const [favorites, setFavorites] = useState(getStoredFavorites);
   const [groceryNotice, setGroceryNotice] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [loadingLabel, setLoadingLabel] = useState('Crafting the perfect recipe...');
 
   useEffect(() => {
     localStorage.setItem(GROCERY_STORAGE_KEY, JSON.stringify(groceryList));
@@ -187,11 +186,8 @@ function App() {
 
     const isPantrySearch = mode === 'ingredients';
     setIsLoading(true);
-    setLoadingLabel(isPantrySearch ? 'Searching your pantry for delicious ideas...' : 'Crafting the perfect recipe...');
-    setView('loading');
     setError(null);
     setGroceryNotice('');
-    scrollToMain();
 
     try {
       if (isPantrySearch) {
@@ -210,9 +206,11 @@ function App() {
         
         setSuggestionsData(data.map((item) => ({
           ...item,
-          image: item.image || 'https://foodish-api.com/images/rice/rice1.jpg'
+          image: item.image || item.imageUrl || '/sambar_recipe.png',
+          imageUrl: item.imageUrl || item.image || '/sambar_recipe.png'
         })));
         setView('suggestions');
+        scrollToMain();
       } else {
         setSearchTags([]);
         const res = await fetch('/api/recipe', {
@@ -228,13 +226,15 @@ function App() {
         
         const finalRecipe = {
           ...data,
-          image: data.image || 'https://foodish-api.com/images/rice/rice1.jpg',
+          image: data.image || data.imageUrl || '/sambar_recipe.png',
+          imageUrl: data.imageUrl || data.image || '/sambar_recipe.png',
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
           createdAt: new Date().toISOString()
         };
         setRecipeData(finalRecipe);
         saveToHistory(finalRecipe);
         setView('recipe');
+        scrollToMain();
       }
     } catch (err) {
       setError(getFriendlyErrorMessage(err));
@@ -254,10 +254,20 @@ function App() {
         onFavoritesClick={() => handleNavClick('favorites')}
         groceryCount={groceryList.length}
         favoriteCount={favorites.length}
+        currentView={view}
       />
-      <main id="main-content" className="main-content">
-        {view === 'search' && <div className="view-container fade-in"><HeroSearch onSearch={handleSearch} isLoading={isLoading} />{!error && <p className="search-empty-state" role="status">Your next favorite recipe is waiting to be discovered.</p>}{error && <div className="error-message" role="alert"><strong>Something went wrong.</strong> {error}<button onClick={() => setError(null)} aria-label="Dismiss error message">×</button></div>}</div>}
-        {view === 'loading' && <div className="view-container loading-container" role="status" aria-live="polite"><div className="recipe-loader" aria-hidden="true"><span></span><span></span><span></span></div><p className="loading-text">{loadingLabel}</p><p className="loading-subtext">Gathering the best flavors for you.</p></div>}
+      <main id="main-content" className={`main-content ${view === 'search' ? 'landing-active' : 'app-view-active'}`}>
+        {view === 'search' && (
+          <LandingPage
+            onSearch={handleSearch}
+            isLoading={isLoading}
+            error={error}
+            onDismissError={() => setError(null)}
+            onHistory={() => handleNavClick('history')}
+            onFavorites={() => handleNavClick('favorites')}
+            onGrocery={() => handleNavClick('grocery')}
+          />
+        )}
         {view === 'suggestions' && <div className="view-container fade-in"><button className="back-btn" onClick={() => setView('search')}>← Back to Search</button><RecipeSuggestions tags={searchTags} suggestions={suggestionsData} onViewRecipe={(recipe) => { setRecipeData(recipe); saveToHistory(recipe); setGroceryNotice(''); setView('recipe'); scrollToMain(); }} /></div>}
         {view === 'recipe' && recipeData && <div className="view-container fade-in"><button className="back-btn" onClick={() => setView(searchTags.length > 0 ? 'suggestions' : 'search')}>← Back to {searchTags.length > 0 ? 'Suggestions' : 'Search'}</button><RecipeResult recipe={recipeData} onAddGroceries={addRecipeToGroceries} groceryNotice={groceryNotice} onViewGroceries={() => setView('grocery')} isFavorite={favoriteIds.has(recipeData.id || recipeData.name)} onToggleFavorite={toggleFavorite} /></div>}
         {view === 'grocery' && <div className="view-container fade-in"><button className="back-btn" onClick={() => setView(recipeData ? 'recipe' : 'search')}>← Back to {recipeData ? 'Recipe' : 'Search'}</button><GroceryList items={groceryList} onToggle={toggleGroceryItem} onRemove={removeGroceryItem} onClearCompleted={clearCompletedGroceries} onClearAll={clearAllGroceries} /></div>}

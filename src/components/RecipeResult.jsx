@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import RecipeImage from './RecipeImage';
 import './RecipeResult.css';
 
 export default function RecipeResult({ recipe, onAddGroceries, groceryNotice, onViewGroceries, isFavorite, onToggleFavorite }) {
@@ -14,7 +15,24 @@ export default function RecipeResult({ recipe, onAddGroceries, groceryNotice, on
       servings: recipe.servings,
       ingredients: recipe.ingredients,
       instructions: recipe.instructions,
-      image: recipe.image
+      cuisine: recipe.cuisine,
+      category: recipe.category,
+      mainIngredients: recipe.mainIngredients,
+      image: recipe.image,
+      imageUrl: recipe.imageUrl,
+      imageProviderUrl: recipe.imageProviderUrl,
+      imageSource: recipe.imageSource,
+      imageSourceUrl: recipe.imageSourceUrl,
+      imageAttribution: recipe.imageAttribution,
+      imagePhotographer: recipe.imagePhotographer,
+      imagePhotographerUrl: recipe.imagePhotographerUrl,
+      imageLicense: recipe.imageLicense,
+      imageLicenseUrl: recipe.imageLicenseUrl,
+      imageAlt: recipe.imageAlt,
+      imageQuery: recipe.imageQuery,
+      imageConfidence: recipe.imageConfidence,
+      imageCandidateMetadata: recipe.imageCandidateMetadata,
+      imageScoreBreakdown: recipe.imageScoreBreakdown,
     };
 
     let encoded = '';
@@ -59,11 +77,6 @@ export default function RecipeResult({ recipe, onAddGroceries, groceryNotice, on
     setTimeout(() => setShareNotice(''), 3000);
   };
 
-  const handleImageError = (e) => {
-    e.target.onerror = null;
-    e.target.src = 'https://foodish-api.com/images/rice/rice1.jpg';
-  };
-
   return (
     <section className="recipe-result">
       <div className="recipe-container">
@@ -88,11 +101,12 @@ export default function RecipeResult({ recipe, onAddGroceries, groceryNotice, on
         </div>
         
         <div className="recipe-image-container">
-          <img 
-            src={recipe.image || 'https://foodish-api.com/images/rice/rice1.jpg'} 
-            alt={recipe.name} 
+          <RecipeImage
+            src={recipe.image || recipe.imageUrl}
+            alt={recipe.imageAlt || recipe.name}
             className="recipe-image"
-            onError={handleImageError}
+            source={recipe.imageSource}
+            loading="eager"
           />
         </div>
 

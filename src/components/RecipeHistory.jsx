@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import RecipeImage from './RecipeImage';
 import './RecipeHistory.css';
 
 function formatDate(isoString) {
@@ -84,12 +85,13 @@ export default function RecipeHistory({
               const isFav = favoriteIds.has(recipe.id || recipe.name);
 
               return (
-                <div key={recipe.id || recipe.name} className="history-card">
+                <div key={`${recipe.id || recipe.name}-${recipe.name}-${recipe.createdAt || ''}`} className="history-card">
                   <div className="card-top">
-                    <img
-                      src={recipe.image || '/sambar_recipe.png'}
-                      alt={recipe.name}
+                    <RecipeImage
+                      src={recipe.image || recipe.imageUrl}
+                      alt={recipe.imageAlt || recipe.name}
                       className="card-thumb"
+                      source={recipe.imageSource}
                     />
                     <button
                       className={`favorite-btn ${isFav ? 'active' : ''}`}

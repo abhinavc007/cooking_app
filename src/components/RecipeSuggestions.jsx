@@ -1,4 +1,5 @@
 import React from 'react';
+import RecipeImage from './RecipeImage';
 import './RecipeSuggestions.css';
 
 export default function RecipeSuggestions({ tags, suggestions = [], onViewRecipe }) {
@@ -19,7 +20,12 @@ export default function RecipeSuggestions({ tags, suggestions = [], onViewRecipe
         {suggestions.map((recipe) => (
           <div key={recipe.id} className="recipe-card">
             <div className="card-image-wrapper">
-              <img src={recipe.image} alt={recipe.name} className="card-image" />
+              <RecipeImage
+                src={recipe.image || recipe.imageUrl}
+                alt={recipe.imageAlt || recipe.name}
+                className="card-image"
+                source={recipe.imageSource}
+              />
               <div className="match-badge">{recipe.match}% Match</div>
             </div>
             <div className="card-content">

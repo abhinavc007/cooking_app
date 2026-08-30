@@ -1,21 +1,60 @@
-.intro-container {
+.intro-section {
+  --intro-video-width: min(92vw, 160vh, 1280px);
+  --intro-video-height: min(51.75vw, 90vh, 720px);
+  --intro-video-crop: min(12.42vw, 21.6vh, 172.8px);
   position: relative;
-  width: 100vw;
-  height: 100vh;
   z-index: 10;
-  background-color: #000000;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
-  left: 50%;
-  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse 68% 55% at 50% 52%, rgba(240, 146, 68, 0.62) 0%, rgba(226, 115, 42, 0.36) 44%, transparent 78%),
+    linear-gradient(180deg, #7d3108 0%, #8f3f0e 34%, #a84f15 52%, #c57133 66%, #dc7828 100%);
 }
 
-.intro-canvas {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.intro-video-frame {
+  position: relative;
+  width: calc(var(--intro-video-width) - var(--intro-video-crop) - var(--intro-video-crop));
+  height: var(--intro-video-height);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.intro-video {
+  position: relative;
+  left: calc(0px - var(--intro-video-crop));
   display: block;
+  width: var(--intro-video-width);
+  height: auto;
+  max-width: 1280px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+}
+
+@supports (height: 100svh) {
+  .intro-section {
+    --intro-video-width: min(92vw, 160svh, 1280px);
+    --intro-video-height: min(51.75vw, 90svh, 720px);
+    --intro-video-crop: min(12.42vw, 21.6svh, 172.8px);
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-section {
+    --intro-video-width: min(96vw, 149.333vh, 1280px);
+    --intro-video-height: min(54vw, 84vh, 720px);
+    --intro-video-crop: min(12.96vw, 20.16vh, 172.8px);
+  }
+
+  @supports (height: 100svh) {
+    .intro-section {
+      --intro-video-width: min(96vw, 149.333svh, 1280px);
+      --intro-video-height: min(54vw, 84svh, 720px);
+      --intro-video-crop: min(12.96vw, 20.16svh, 172.8px);
+    }
+  }
 }

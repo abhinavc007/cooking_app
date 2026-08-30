@@ -2,7 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import Groq from 'groq-sdk';
-import fetch from 'node-fetch';
+import { attachRecipeImage, resolveRecipeImage } from './lib/recipeImageResolver.js';
 
 dotenv.config();
 
@@ -16,72 +16,9 @@ const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY
 });
 
-// Helper to hit TheMealDB API
-async function queryMealDB(searchTerm) {
-  try {
-    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(searchTerm.trim())}`);
-    if (response.ok) {
-      const data = await response.json();
-      if (data && data.meals && data.meals.length > 0 && data.meals[0].strMealThumb) {
-        return data.meals[0].strMealThumb;
-      }
-    }
-  } catch (err) {
-    console.warn(`MealDB lookup error for "${searchTerm}":`, err.message);
-  }
-  return null;
-}
-
-// Multi-tier smart food image fetcher (TheMealDB -> Keyword Fallback -> Foodish API)
-async function fetchMealDBImage(dishName) {
-  if (!dishName) return 'https://foodish-api.com/images/rice/rice1.jpg';
-
-  // 1. Try exact name on TheMealDB
-  let url = await queryMealDB(dishName);
-  if (url) return url;
-
-  // 2. Clean up AI prefixes like "Chinese-Style Fried Rice" -> "Fried Rice"
-  const words = dishName.toLowerCase().replace(/[-_]/g, ' ').split(/\s+/);
-  const stopWords = ['style', 'classic', 'easy', 'homemade', 'quick', 'delicious', 'authentic', 'traditional', 'special', 'dish', 'recipe', 'meal', 'food', 'with', 'and', 'in', 'the', 'a', 'of', 'for'];
-  const cleanKeywords = words.filter(w => w && !stopWords.includes(w));
-  
-  if (cleanKeywords.length > 1) {
-    const simplifiedQuery = cleanKeywords.join(' ');
-    url = await queryMealDB(simplifiedQuery);
-    if (url) return url;
-  }
-
-  // 3. Try last core dish word (e.g., "rice", "pizza", "pasta", "curry")
-  const mainIngredient = cleanKeywords[cleanKeywords.length - 1];
-  if (mainIngredient && mainIngredient.length > 2) {
-    url = await queryMealDB(mainIngredient);
-    if (url) return url;
-  }
-
-  // 4. Foodish API Fallback based on dish keywords
-  const categoryMap = {
-    rice: 'rice', biryani: 'biryani', pasta: 'pasta', pizza: 'pizza',
-    burger: 'burger', dosa: 'dosa', idly: 'idly', samosa: 'samosa',
-    chicken: 'butter-chicken', dessert: 'dessert'
-  };
-
-  for (const [key, cat] of Object.entries(categoryMap)) {
-    if (dishName.toLowerCase().includes(key)) {
-      try {
-        const res = await fetch(`https://foodish-api.com/api/images/${cat}`);
-        const data = await res.json();
-        if (data && data.image) return data.image;
-      } catch (e) { /* ignore fallback errors */ }
-    }
-  }
-
-  // 5. Ultimate fallback: Guaranteed food image (never a landscape or tree)
-  return 'https://foodish-api.com/images/rice/rice1.jpg';
-}
-
 async function generateAI(prompt) {
   const completion = await groq.chat.completions.create({
-    model: 'llama-3.3-70b-versatile',
+    model: 'openai/gpt-oss-20b',
     temperature: 0.7,
     messages: [
       {
@@ -100,6 +37,30 @@ async function generateAI(prompt) {
 
   return JSON.parse(completion.choices[0].message.content);
 }
+
+app.get('/api/recipe-image', async (req, res) => {
+  const name = String(req.query.query || req.query.name || '').trim();
+  if (!name) {
+    return res.status(400).json({ error: 'Please provide a recipe name.' });
+  }
+
+  try {
+    const image = await resolveRecipeImage({
+      name,
+      description: String(req.query.description || '').trim(),
+      cuisine: String(req.query.cuisine || '').trim(),
+      category: String(req.query.category || '').trim(),
+      mainIngredients: String(req.query.mainIngredients || '')
+        .split(',')
+        .map((ingredient) => ingredient.trim())
+        .filter(Boolean),
+    });
+    return res.json(image);
+  } catch (error) {
+    console.error('Recipe image lookup error:', error);
+    return res.status(500).json({ error: 'Failed to find a recipe image.' });
+  }
+});
 
 // Generate recipe
 app.post('/api/recipe', async (req, res) => {
@@ -127,15 +88,17 @@ Return exactly this JSON structure:
   "description": "A short appetizing description.",
   "time": "45 mins",
   "servings": "4",
+  "cuisine": "The cuisine or regional cooking style",
+  "category": "The major dish category, such as biryani, curry, dosa, soup, or dessert",
+  "mainIngredients": ["egg", "basmati rice"],
   "ingredients": ["1 cup rice", "2 eggs"],
   "instructions": ["Step 1...", "Step 2..."]
 }
 `);
 
-    // Fetch real image using smart pipeline
-    recipe.image = await fetchMealDBImage(recipe.name || query);
+    const recipeWithImage = await attachRecipeImage(recipe);
 
-    res.json(recipe);
+    res.json(recipeWithImage);
 
   } catch (error) {
     console.error('AI Generation Error:', error);
@@ -181,6 +144,9 @@ Return this JSON structure:
       "missing": ["ingredient 2"],
       "description": "Short description",
       "servings": "2",
+      "cuisine": "Cuisine or regional style",
+      "category": "Major dish category",
+      "mainIngredients": ["ingredient 1", "ingredient 2"],
       "ingredients": ["all ingredients with quantities"],
       "instructions": ["Step 1", "Step 2"]
     }
@@ -188,12 +154,8 @@ Return this JSON structure:
 }
 `);
 
-    // Fetch images for suggested recipes
     const recipesWithImages = await Promise.all(
-      (data.recipes || []).map(async (recipe) => ({
-        ...recipe,
-        image: await fetchMealDBImage(recipe.name)
-      }))
+      (data.recipes || []).map(attachRecipeImage)
     );
 
     res.json(recipesWithImages);

@@ -1,0 +1,24 @@
+.recipe-photo {
+  object-fit: cover;
+  background-color: #e6b183;
+  background-image: linear-gradient(110deg, #e6b183 20%, #f1c59d 45%, #e6b183 70%);
+  background-size: 200% 100%;
+}
+
+.recipe-photo.is-loading {
+  animation: recipe-image-loading 1.2s ease-in-out infinite;
+}
+
+.recipe-photo.is-loaded {
+  background-image: none;
+  animation: none;
+}
+
+@keyframes recipe-image-loading {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-photo.is-loading { animation: none; }
+}

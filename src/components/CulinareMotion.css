@@ -1,0 +1,548 @@
+.culinare-illustration {
+  display: block;
+  overflow: visible;
+  color: var(--brown, #2a1008);
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.culinare-illustration path,
+.culinare-illustration ellipse {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 4;
+}
+
+.illustration-fill {
+  stroke: none;
+}
+
+.illustration-fill--tomato {
+  fill: #c83d20;
+}
+
+.illustration-fill--red-chilli .illustration-fill {
+  fill: #c83d20;
+}
+
+.illustration-fill--green,
+.illustration-fill--capsicum,
+.illustration-fill--leaf {
+  fill: #70834d;
+}
+
+.illustration-fill--onion {
+  fill: #d7a781;
+}
+
+.illustration-fill--potato {
+  fill: #bd8d54;
+}
+
+.illustration-fill--cream {
+  fill: var(--cream, #f5e8d5);
+}
+
+.illustration-seasoning {
+  fill: currentColor;
+}
+
+.motion-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.motion-path--guide {
+  stroke: transparent;
+}
+
+.hero-motion-field,
+.kitchen-motion-layer,
+.grocery-motion-layer,
+.final-motion-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-motion-field {
+  z-index: 2;
+}
+
+.hero-ingredient {
+  position: absolute;
+  width: clamp(42px, 6vw, 88px);
+  opacity: 0.9;
+}
+
+.hero-ingredient--tomato {
+  top: 7%;
+  right: -1.5%;
+}
+
+.hero-ingredient--chilli {
+  top: 27%;
+  left: -2.5%;
+  width: clamp(72px, 9vw, 132px);
+  color: var(--cream);
+}
+
+.hero-ingredient--chilli .illustration-fill--green {
+  fill: #7f9154;
+}
+
+.hero-ingredient--leaf {
+  top: 9%;
+  left: 44%;
+  width: clamp(36px, 4vw, 64px);
+  color: var(--cream);
+}
+
+.hero-ingredient--onion {
+  right: 7%;
+  bottom: 5%;
+  width: clamp(40px, 5vw, 72px);
+  color: var(--cream);
+}
+
+.landing-hero__inner {
+  z-index: 3;
+}
+
+.landing-hero__line--indent > span,
+.landing-hero__image-frame,
+.feature-photo--discover,
+.feature-scene__copy h2,
+.recipe-showcase__heading h2,
+.showcase-card__meta h3 {
+  will-change: transform, clip-path, opacity;
+}
+
+.kitchen-story {
+  position: relative;
+  isolation: isolate;
+}
+
+.kitchen-story__copy,
+.kitchen-story__visual {
+  position: relative;
+  z-index: 2;
+}
+
+.kitchen-motion-layer {
+  z-index: 1;
+  overflow: visible;
+  color: rgba(90, 30, 12, 0.56);
+}
+
+.kitchen-motion-paths,
+.grocery-motion-paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.kitchen-ingredient {
+  position: absolute;
+  width: clamp(42px, 5.2vw, 76px);
+  opacity: 0.92;
+}
+
+.kitchen-ingredient--tomato { top: 5%; left: 3%; }
+.kitchen-ingredient--chilli { top: 27%; left: 1%; width: clamp(72px, 8.5vw, 124px); }
+.kitchen-ingredient--okra { top: 8%; right: 19%; }
+.kitchen-ingredient--onion { top: 45%; left: 18%; }
+.kitchen-ingredient--capsicum { top: 14%; right: 3%; }
+
+.hero-title__mask,
+.hero-title__script {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.hero-title__mask > span,
+.hero-title__script > span {
+  display: block;
+}
+
+.hero-title__script > span {
+  will-change: transform, clip-path;
+}
+
+.hero-content {
+  position: relative;
+}
+
+.studio-spoon {
+  position: absolute;
+  z-index: -1;
+  top: 2%;
+  right: -3%;
+  width: clamp(54px, 6vw, 88px);
+  color: rgba(245, 232, 213, 0.56);
+}
+
+.feature-scene--discover {
+  position: relative;
+  isolation: isolate;
+}
+
+.feature-scene--discover .feature-scene__copy,
+.feature-photo--discover {
+  position: relative;
+  z-index: 2;
+}
+
+.discover-leaf {
+  position: absolute;
+  z-index: 1;
+  right: 3.5%;
+  bottom: 11%;
+  width: clamp(74px, 10vw, 148px);
+  color: var(--brown-soft);
+  opacity: 0.86;
+}
+
+.save-composition__heart {
+  color: var(--off-white);
+}
+
+.save-composition__heart .culinare-illustration {
+  width: 45px;
+  height: 45px;
+  color: var(--off-white);
+}
+
+.favorite-heart__outline {
+  stroke-width: 7 !important;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.favorite-heart__fill {
+  fill: rgba(255, 249, 242, 0.36);
+  stroke: none;
+}
+
+.feature-scene--remember .feature-scene__copy {
+  position: relative;
+}
+
+.history-loop {
+  position: absolute;
+  top: -4.5rem;
+  right: 2%;
+  width: clamp(64px, 8vw, 108px);
+  color: rgba(245, 232, 213, 0.46);
+}
+
+.history-loop__path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.feature-scene--shop {
+  position: relative;
+  isolation: isolate;
+}
+
+.feature-scene--shop > *:not(.grocery-motion-layer) {
+  position: relative;
+  z-index: 2;
+}
+
+.grocery-motion-layer {
+  z-index: 1;
+  color: rgba(42, 16, 8, 0.54);
+}
+
+.grocery-motion__tomato {
+  position: absolute;
+  top: 18%;
+  right: 7%;
+  width: clamp(48px, 6vw, 84px);
+}
+
+.grocery-motion__dot {
+  position: absolute;
+  z-index: 3;
+  top: 36%;
+  left: 13.5%;
+  width: 18px;
+  height: 18px;
+  background: var(--orange);
+  border: 4px solid var(--off-white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--orange);
+  opacity: 0;
+}
+
+.grocery-preview__item.is-checked > span {
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.feature-stories {
+  position: relative;
+}
+
+.boundary-signature-chilli {
+  position: absolute;
+  z-index: 4;
+  bottom: -54px;
+  left: 7%;
+  width: clamp(98px, 12vw, 170px);
+  color: var(--cream);
+  opacity: 0.82;
+  transform: rotate(-18deg);
+}
+
+.boundary-signature-chilli .illustration-fill--green {
+  fill: #718149;
+}
+
+.manifesto {
+  isolation: isolate;
+}
+
+.manifesto-line,
+.manifesto > span {
+  position: relative;
+  z-index: 2;
+}
+
+.manifesto-signature-chilli {
+  position: absolute;
+  z-index: 1;
+  top: 43%;
+  left: 31%;
+  width: clamp(105px, 15vw, 220px);
+  color: rgba(245, 232, 213, 0.46);
+}
+
+.manifesto-signature-chilli .illustration-fill--green {
+  fill: #75854d;
+}
+
+.recipe-showcase {
+  position: relative;
+  isolation: isolate;
+}
+
+.recipe-showcase__heading,
+.showcase-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.showcase-card {
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.showcase-card__image img {
+  will-change: transform;
+}
+
+.showcase-card__image:hover img {
+  scale: 1.035;
+  transform: none;
+}
+
+.showcase-signature-chilli {
+  position: absolute;
+  z-index: 3;
+  right: 8%;
+  bottom: -54px;
+  width: clamp(110px, 13vw, 190px);
+  color: var(--brown);
+}
+
+.final-cta {
+  isolation: isolate;
+}
+
+.final-cta > *:not(.final-motion-layer) {
+  position: relative;
+  z-index: 3;
+}
+
+.final-cta__line {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 0.02em 0.08em;
+}
+
+.final-cta__line > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+.final-motion-layer {
+  z-index: 2;
+}
+
+.final-ingredient {
+  position: absolute;
+  width: clamp(46px, 6vw, 88px);
+  color: var(--cream);
+  opacity: 0.84;
+}
+
+.final-ingredient--tomato {
+  top: 12%;
+  right: 18%;
+}
+
+.final-ingredient--chilli {
+  left: 10%;
+  bottom: 16%;
+  width: clamp(92px, 11vw, 154px);
+}
+
+.final-ingredient--chilli .illustration-fill--green {
+  fill: #718149;
+}
+
+.final-ingredient--leaf {
+  top: 27%;
+  left: 17%;
+}
+
+.editorial-cta:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.editorial-cta > span {
+  transition: transform 220ms ease;
+}
+
+.editorial-cta:hover > span {
+  transform: translateX(4px);
+}
+
+@media (max-width: 680px) {
+  .hero-ingredient--onion,
+  .kitchen-ingredient--okra,
+  .kitchen-ingredient--onion,
+  .kitchen-ingredient--capsicum,
+  .boundary-signature-chilli,
+  .final-ingredient--leaf {
+    display: none;
+  }
+
+  .hero-ingredient--tomato {
+    right: -5%;
+    width: 48px;
+  }
+
+  .hero-ingredient--chilli {
+    top: 52%;
+    left: -10%;
+    width: 84px;
+  }
+
+  .hero-ingredient--leaf {
+    top: 13%;
+    left: 71%;
+    width: 38px;
+  }
+
+  .kitchen-motion-layer {
+    inset-inline: 0.35rem;
+    overflow: hidden;
+  }
+
+  .kitchen-ingredient--tomato {
+    width: 44px;
+  }
+
+  .kitchen-ingredient--chilli {
+    width: 82px;
+  }
+
+  .studio-spoon {
+    top: 8%;
+    right: 2.5%;
+    width: 54px;
+    opacity: 0.48;
+  }
+
+  .discover-leaf {
+    right: -1%;
+    bottom: 13%;
+    width: 86px;
+  }
+
+  .history-loop {
+    top: -2.6rem;
+    right: 0;
+    width: 64px;
+  }
+
+  .grocery-motion__tomato {
+    top: 18%;
+    right: 8%;
+    width: 48px;
+  }
+
+  .grocery-motion__dot {
+    top: 42%;
+    left: 12%;
+    width: 15px;
+    height: 15px;
+  }
+
+  .manifesto-signature-chilli {
+    top: 49%;
+    left: 10%;
+    width: 118px;
+  }
+
+  .showcase-signature-chilli {
+    right: -5%;
+    bottom: -38px;
+    width: 116px;
+  }
+
+  .final-ingredient--tomato {
+    top: 15%;
+    right: 7%;
+    width: 48px;
+  }
+
+  .final-ingredient--chilli {
+    right: -10%;
+    bottom: 10%;
+    left: auto;
+    width: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-path {
+    opacity: 0 !important;
+  }
+
+  .grocery-motion__dot {
+    opacity: 1;
+  }
+
+  .culinare-illustration,
+  .landing-hero__image-frame,
+  .feature-photo--discover,
+  .showcase-card {
+    transform: none !important;
+  }
+}
